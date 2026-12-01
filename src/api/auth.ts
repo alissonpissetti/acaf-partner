@@ -238,7 +238,7 @@ export async function partnerRequestLoginOtp(mobilePhone: string): Promise<{ ok:
   const res = await fetch(apiUrl('/api/partner/auth/otp/request'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ mobilePhone }),
+    body: JSON.stringify({ mobilePhone, purpose: 'login' }),
   });
   if (!res.ok) {
     throw new Error(await parseApiError(res, 'Não foi possível enviar o código.'));
@@ -321,6 +321,47 @@ export async function acceptPartnerOnboardingTerms(
     throw new Error(await parseApiError(res, 'Não foi possível registrar o aceite.'));
   }
   return res.json() as Promise<PartnerTermsAcceptanceStatus>;
+}
+
+export type PartnerPasswordResetChannel = 'sms' | 'email';
+
+export type PartnerPasswordResetRequestResult = {
+  ok: boolean;
+  message: string;
+  delivered?: boolean;
+  hint?: string;
+};
+
+export async function partnerRequestPasswordReset(
+  login: string,
+  channel: PartnerPasswordResetChannel,
+): Promise<PartnerPasswordResetRequestResult> {
+  const res = await fetch(apiUrl('/api/partner/auth/password-reset/request'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ login, channel }),
+  });
+  if (!res.ok) {
+    throw new Error(await parseApiError(res, 'Não foi possível enviar o código.'));
+  }
+  return res.json() as Promise<PartnerPasswordResetRequestResult>;
+}
+
+export async function partnerResetPasswordWithOtp(
+  login: string,
+  channel: PartnerPasswordResetChannel,
+  code: string,
+  newPassword: string,
+): Promise<{ ok: boolean; message: string }> {
+  const res = await fetch(apiUrl('/api/partner/auth/password/reset'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ login, channel, code, newPassword }),
+  });
+  if (!res.ok) {
+    throw new Error(await parseApiError(res, 'Não foi possível redefinir a senha.'));
+  }
+  return res.json() as Promise<{ ok: boolean; message: string }>;
 }
 
 export async function partnerLoginWithOtp(mobilePhone: string, code: string): Promise<PartnerLoginResult> {

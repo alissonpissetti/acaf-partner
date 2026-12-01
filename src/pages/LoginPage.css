@@ -189,6 +189,10 @@
   border-radius: var(--radius-sm);
 }
 
+.login-field-helper {
+  margin: -4px 0 4px;
+}
+
 .login-links {
   display: flex;
   flex-wrap: wrap;
