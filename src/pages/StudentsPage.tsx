@@ -52,11 +52,13 @@ function clientDailyPrice(client: PartnerClientSummary, units: GymUnit[]): numbe
 function ClientValueCell({ client, units }: { client: PartnerClientSummary; units: GymUnit[] }) {
   if (client.isPrimaryMember && client.connectPlanId) {
     const corporate = clientCorporateBenefit(client);
-    const studentPart = connectPlanPrice(client.connectPlanId);
-    const total = studentPlanTotalGross(client.connectPlanId, corporate);
+    const catalog =
+      client.planReferencePricePerMonth ?? connectPlanPrice(client.connectPlanId);
+    const studentPart =
+      client.employeeChargePerMonth ?? Math.max(0, Math.round((catalog - corporate) * 100) / 100);
     return (
       <div className="students-plan-cell">
-        <span className="students-plan-total">{formatBRL(total)}</span>
+        <span className="students-plan-total">{formatBRL(catalog)}</span>
         <span className="students-plan-detail">
           {formatBRL(studentPart)} colaborador + {formatBRL(corporate)} empresa
         </span>
@@ -87,7 +89,14 @@ function clientRepasse(
   if (client.isPrimaryMember && client.connectPlanId) {
     const u = units.find((unit) => unit.id === client.primaryUnitId) ?? units[0];
     const pct = resolveConnectFeePercentForUnit(u, policy);
-    return monthlyGymRepasseForStudentPlan(client.connectPlanId, clientCorporateBenefit(client), pct);
+    return monthlyGymRepasseForStudentPlan(
+      client.connectPlanId,
+      {
+        planReferencePricePerMonth: client.planReferencePricePerMonth,
+        corporateBenefitPerMonth: clientCorporateBenefit(client),
+      },
+      pct,
+    );
   }
   if (client.dailyPassesThisMonth > 0) {
     const u = units.find((unit) => unit.id === client.primaryUnitId) ?? units[0];

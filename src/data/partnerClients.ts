@@ -22,6 +22,8 @@ export type PartnerClientSummary = {
   relationship: PartnerClientRelationship;
   dailyPassPricePaid?: number;
   corporateBenefitPerMonth?: number;
+  employeeChargePerMonth?: number;
+  planReferencePricePerMonth?: number;
 };
 
 export type PartnerClientCheckIn = {

@@ -80,16 +80,30 @@ export function corporateBenefitForStudent(student: {
   return student.corporateBenefitPerMonth ?? 0;
 }
 
+/** Valor de referência do plano para repasse (catálogo; empresa + colaborador). */
+export function studentPlanReferenceGross(
+  planId: ConnectPlanId,
+  student?: { planReferencePricePerMonth?: number },
+): number {
+  if (student?.planReferencePricePerMonth != null) {
+    return student.planReferencePricePerMonth;
+  }
+  return connectPlanPrice(planId);
+}
+
+/** @deprecated use studentPlanReferenceGross */
 export function studentPlanTotalGross(planId: ConnectPlanId, corporateBenefitPerMonth = 0): number {
-  return connectPlanPrice(planId) + corporateBenefitPerMonth;
+  void corporateBenefitPerMonth;
+  return connectPlanPrice(planId);
 }
 
 export function monthlyGymRepasseForStudentPlan(
   planId: ConnectPlanId,
-  corporateBenefitPerMonth = 0,
+  student?: { planReferencePricePerMonth?: number; corporateBenefitPerMonth?: number },
   connectFeePercentValue: number = connectFeePercent(),
 ): number {
-  return gymNetFromGross(studentPlanTotalGross(planId, corporateBenefitPerMonth), connectFeePercentValue);
+  void student?.corporateBenefitPerMonth;
+  return gymNetFromGross(studentPlanReferenceGross(planId, student), connectFeePercentValue);
 }
 
 export function monthlyDailyPassGrossForStudent(
