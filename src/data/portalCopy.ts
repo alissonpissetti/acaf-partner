@@ -19,6 +19,8 @@ export const schedulePortalCopy = IS_HEALTH_PORTAL
       modalityWord: 'especialidade',
       modalityWordCap: 'Especialidade',
       instructorWord: 'profissional',
+      instructorWordCap: 'Profissional',
+      instructorOptional: 'Profissional (opcional)',
       instructorEmpty: 'Sem profissional',
       repeatHint:
         'Marque os dias em que a mesma faixa (horário, especialidade e vagas) deve se repetir.',
@@ -41,6 +43,8 @@ export const schedulePortalCopy = IS_HEALTH_PORTAL
       modalityWord: 'modalidade',
       modalityWordCap: 'Modalidade',
       instructorWord: 'professor',
+      instructorWordCap: 'Professor',
+      instructorOptional: 'Professor (opcional)',
       instructorEmpty: 'Sem professor',
       repeatHint:
         'Marque os dias em que a mesma faixa (horário, modalidade e vagas) deve se repetir.',

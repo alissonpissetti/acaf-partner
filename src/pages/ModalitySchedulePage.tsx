@@ -641,8 +641,8 @@ export function ModalitySchedulePage() {
                       <thead>
                         <tr>
                           <th>Horário</th>
-                          <th>Modalidade</th>
-                          <th>Professor</th>
+                          <th>{schedCopy.modalityWordCap}</th>
+                          <th>{schedCopy.instructorWordCap}</th>
                           <th>Vagas</th>
                           <th>Status</th>
                           <th aria-label="Ações" />
@@ -733,7 +733,7 @@ export function ModalitySchedulePage() {
               <tr>
                 <th>Data</th>
                 <th>Tipo</th>
-                <th>Modalidade</th>
+                <th>{schedCopy.modalityWordCap}</th>
                 <th>Horário</th>
                 <th>Detalhe</th>
                 <th />
@@ -796,8 +796,8 @@ function DayReservasTable({ rows }: { rows: DayVagaFlowRow[] }) {
         <thead>
           <tr>
             <th>Horário</th>
-            <th>Modalidade</th>
-            <th>Professor</th>
+            <th>{schedCopy.modalityWordCap}</th>
+            <th>{schedCopy.instructorWordCap}</th>
             <th>Vaga</th>
             <th>Aluno</th>
             <th>Status</th>
@@ -997,7 +997,7 @@ function TemplateForm({
     <div className="modality-schedule-form card-inner">
       <div className="form-grid form-grid-2">
         <div className="field">
-          <label>Modalidade</label>
+          <label>{schedCopy.modalityWordCap}</label>
           <select
             value={draft.modality}
             onChange={(ev) => onChange({ ...draft, modality: ev.target.value })}
@@ -1010,7 +1010,7 @@ function TemplateForm({
           </select>
         </div>
         <div className="field">
-          <label htmlFor="template-instructor">Professor (opcional)</label>
+          <label htmlFor="template-instructor">{schedCopy.instructorOptional}</label>
           <InstructorField
             id="template-instructor"
             value={draft.instructorName ?? ''}
@@ -1169,7 +1169,7 @@ function OverrideForm({
           </div>
         ) : null}
         <div className="field">
-          <label>Modalidade</label>
+          <label>{schedCopy.modalityWordCap}</label>
           <select
             value={draft.modality}
             onChange={(ev) => onChange({ ...draft, modality: ev.target.value })}
@@ -1184,7 +1184,7 @@ function OverrideForm({
         {draft.kind !== 'cancel' ? (
           <>
             <div className="field">
-              <label htmlFor="override-instructor">Professor (opcional)</label>
+              <label htmlFor="override-instructor">{schedCopy.instructorOptional}</label>
               <InstructorField
                 id="override-instructor"
                 value={draft.instructorName ?? ''}

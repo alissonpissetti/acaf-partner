@@ -28,6 +28,7 @@ import {
   type PartnerClientSummary,
 } from '../data/partnerClients';
 import { unitDisplayName } from '../data/unitScope';
+import { IS_HEALTH_PORTAL } from '../config';
 import { usePortal } from '../portalContext';
 import type { GymUnit } from '../types';
 import { formatBRL } from '../types';
@@ -192,7 +193,7 @@ export function StudentsPage() {
     <div className="page-stack">
       <header className="students-page-header">
         <div>
-          <h1 className="page-title">Clientes</h1>
+          <h1 className="page-title">{IS_HEALTH_PORTAL ? 'Pacientes' : 'Clientes'}</h1>
           <p className="page-subtitle">
             Quem fez check-in nas suas unidades ou elegeu sua academia como principal no app.
           </p>
