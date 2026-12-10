@@ -8,7 +8,6 @@ import { LoginPage } from './pages/LoginPage';
 import { PartnerOnboardingPage } from './pages/PartnerOnboardingPage';
 import { PartnerTeamInvitePage } from './pages/PartnerTeamInvitePage';
 import { DashboardPage } from './pages/DashboardPage';
-import { PlansPage } from './pages/PlansPage';
 import { DailyPassPage } from './pages/DailyPassPage';
 import { StudentsPage } from './pages/StudentsPage';
 import { FinancialStatementPage } from './pages/FinancialStatementPage';
@@ -89,7 +88,7 @@ export default function App() {
       >
         <Route index element={<DashboardPage />} />
         <Route path="check-in" element={<ReceptionPage />} />
-        <Route path="comercial/planos" element={<PlansPage />} />
+        <Route path="comercial/planos" element={<Navigate to="/comercial/agenda" replace />} />
         <Route path="comercial/diarias" element={<DailyPassPage />} />
         <Route path="comercial/agenda" element={<ModalitySchedulePage />} />
         <Route path="comercial/alunos" element={<StudentsPage />} />
@@ -103,7 +102,7 @@ export default function App() {
         <Route path="financeiro/saques" element={<WithdrawalsPage />} />
         <Route path="atendimento" element={<AtendimentoRedirect />} />
         <Route path="estabelecimento" element={<LegacyRedirect to="/dados-cadastrais" />} />
-        <Route path="planos" element={<LegacyRedirect to="/comercial/planos" />} />
+        <Route path="planos" element={<LegacyRedirect to="/comercial/agenda" />} />
         <Route path="diarias" element={<LegacyRedirect to="/comercial/diarias" />} />
         <Route path="alunos" element={<LegacyRedirect to="/comercial/alunos" />} />
         <Route path="recepcao" element={<LegacyRedirect to="/check-in" />} />

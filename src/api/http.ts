@@ -1,8 +1,10 @@
-import { API_URL } from '../config';
+import { API_URL, MOVLY_PORTAL_VERTICAL } from '../config';
 
 export function apiUrl(path: string): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
-  return API_URL ? `${API_URL}${normalized}` : normalized;
+  const base = API_URL ? `${API_URL}${normalized}` : normalized;
+  const sep = base.includes('?') ? '&' : '?';
+  return `${base}${sep}vertical=${MOVLY_PORTAL_VERTICAL}`;
 }
 
 export type ApiErrorPayload = {

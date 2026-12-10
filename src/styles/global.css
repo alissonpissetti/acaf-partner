@@ -1,42 +1,41 @@
 /*
- * Movly — tokens de marca
- * "A energia de quem treina e a calma do bem-estar."
- *  - limão (#CBF74F): ação, movimento, destaques. Nunca como texto sobre branco.
- *  - roxo (#8254E4): firmeza — texto de marca, botões principais, assinatura.
- *  - gradiente azul-céu (#89B4E0 → #7579E5): calma e confiança, superfícies amplas.
+ * movly.saúde — tokens de marca (portal parceiro saúde)
+ * Azul institucional + menta; fundo clínico (#EEF4F8).
  */
 :root {
-  /* Paleta oficial */
-  --movly-lime: #cbf74f;
-  --movly-purple: #8254e4;
+  --movly-health-blue: #2350c8;
+  --movly-health-navy: #0e2a66;
+  --movly-health-mint: #3cc8a8;
   --movly-sky: #89b4e0;
-  --movly-periwinkle: #7579e5;
-  --movly-gradient: linear-gradient(90deg, var(--movly-sky) 0%, var(--movly-periwinkle) 100%);
-  --movly-gradient-diagonal: linear-gradient(135deg, var(--movly-sky) 0%, var(--movly-periwinkle) 55%, var(--movly-purple) 100%);
+  --movly-health-ink: #0f1e3d;
+  --movly-gradient: linear-gradient(90deg, #89b4e0 0%, var(--movly-health-blue) 100%);
+  --movly-gradient-diagonal: linear-gradient(
+    135deg,
+    #eef4f8 0%,
+    #89b4e0 45%,
+    var(--movly-health-blue) 100%
+  );
 
-  /* Derivados (para estados e leitura) */
-  --movly-purple-strong: #6a3fd0;
-  --movly-purple-deep: #2a1b57;
-  --movly-ink: #17142b;
+  --movly-purple-strong: #1a3d9e;
+  --movly-purple-deep: var(--movly-health-navy);
+  --movly-ink: var(--movly-health-ink);
 
-  /* Papéis de cor usados pelos componentes */
-  --accent: var(--movly-purple);
-  --accent-strong: var(--movly-purple-strong);
-  --accent-soft: rgba(130, 84, 228, 0.1);
-  --accent-border: rgba(130, 84, 228, 0.3);
-  --highlight: var(--movly-lime);
-  --on-highlight: var(--movly-purple-deep);
+  --accent: var(--movly-health-blue);
+  --accent-strong: var(--movly-health-navy);
+  --accent-soft: rgba(35, 80, 200, 0.1);
+  --accent-border: rgba(35, 80, 200, 0.28);
+  --highlight: var(--movly-health-mint);
+  --on-highlight: var(--movly-health-navy);
   --on-accent: #ffffff;
 
-  /* Neutros com leve tom violeta */
-  --foreground: var(--movly-ink);
-  --foreground-secondary: #4a4660;
-  --text-muted: #858199;
-  --border: #ebeaf1;
-  --border-strong: #d9d7e3;
+  --foreground: var(--movly-health-ink);
+  --foreground-secondary: #2c3f5c;
+  --text-muted: #5c6d85;
+  --border: #d8e4ef;
+  --border-strong: #b8cce0;
   --surface: #ffffff;
-  --surface-muted: #f5f5f8;
-  --surface-sunken: #efeef4;
+  --surface-muted: #eef4f8;
+  --surface-sunken: #e2ecf4;
 
   --success: #16a34a;
   --error: #dc2626;

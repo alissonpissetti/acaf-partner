@@ -33,17 +33,16 @@ export const SIDEBAR_MENU: NavBlock[] = [
     title: 'Operação',
     unitOnly: true,
     items: [
-      { to: '/comercial/agenda', label: 'Programação', icon: 'calendar', unitOnly: true },
+      { to: '/comercial/agenda', label: 'Agenda', icon: 'calendar', unitOnly: true },
       { to: '/comercial/diarias', label: 'Diárias', icon: 'sun', unitOnly: true },
-      { to: '/comercial/planos', label: 'Planos', icon: 'layers', unitOnly: true },
-      { to: '/check-in', label: 'Check-in', icon: 'scan', unitOnly: true },
+      { to: '/check-in', label: 'Atendimento', icon: 'scan', unitOnly: true },
     ],
   },
   {
     kind: 'group',
-    title: 'Comercial',
+    title: 'Pacientes',
     unitOnly: true,
-    items: [{ to: '/comercial/alunos', label: 'Clientes', icon: 'users', unitOnly: true }],
+    items: [{ to: '/comercial/alunos', label: 'Pacientes', icon: 'users', unitOnly: true }],
   },
   {
     kind: 'group',
@@ -68,7 +67,6 @@ export const SIDEBAR_MENU: NavBlock[] = [
 /** Rotas que exigem visão de uma unidade (redireciona ao ativar "Todas"). */
 export const UNIT_ONLY_PATHS = [
   '/check-in',
-  '/comercial/planos',
   '/comercial/diarias',
   '/comercial/agenda',
   '/comercial/alunos',
