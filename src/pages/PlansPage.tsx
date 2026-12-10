@@ -5,7 +5,7 @@ import {
   platformFeeFromGross,
   CORPORATE_BENEFIT_PER_MONTH,
   monthlyGymRepasseForStudentPlan,
-  studentPlanTotalGross,
+  studentPlanReferenceGross,
 } from '../data/connectFees';
 import { portalFeePolicyFromView, resolveConnectFeePercentForUnit } from '../data/platformFeePolicy';
 import { getConnectPlans, mergeUnitPlanSpecs } from '../data/connectDomain';
@@ -30,9 +30,13 @@ function PlanRepasseBreakdown({
   connectFeePercentValue: number;
 }) {
   const corporate = CORPORATE_BENEFIT_PER_MONTH;
-  const total = studentPlanTotalGross(planId, corporate);
+  const student = {
+    planReferencePricePerMonth: studentPrice,
+    corporateBenefitPerMonth: corporate,
+  };
+  const total = studentPlanReferenceGross(planId, student);
   const fee = platformFeeFromGross(total, connectFeePercentValue);
-  const net = monthlyGymRepasseForStudentPlan(planId, corporate, connectFeePercentValue);
+  const net = monthlyGymRepasseForStudentPlan(planId, student, connectFeePercentValue);
   const feePercent = connectFeePercentValue;
 
   return (

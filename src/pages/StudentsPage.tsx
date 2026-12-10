@@ -6,7 +6,6 @@ import {
   monthlyGymRepasseForDailyPass,
   monthlyDailyPassGrossForStudent,
   connectPlanPrice,
-  studentPlanTotalGross,
   clampDailyPassStudentPrice,
   dailyPassTotalPerSale,
   CORPORATE_BENEFIT_PER_MONTH,
