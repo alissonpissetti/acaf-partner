@@ -14,6 +14,7 @@ import {
   normalizeWeeklySchedule,
   weeklyScheduleFromUnit,
 } from '../data/weeklySchedule';
+import { IS_HEALTH_PORTAL } from '../config';
 import { useFlash } from '../flashContext';
 import { usePortal } from '../portalContext';
 import './UnitEditPage.css';
@@ -23,7 +24,7 @@ const TABS: { id: UnitEditTab; label: string }[] = [
   { id: 'endereco', label: 'Endereço' },
   { id: 'horario', label: 'Horário' },
   { id: 'fotos', label: 'Fotos' },
-  { id: 'modalidades', label: 'Modalidades' },
+  { id: 'modalidades', label: IS_HEALTH_PORTAL ? 'Especialidades' : 'Modalidades' },
 ];
 
 export function UnitEditPage() {
@@ -189,9 +190,18 @@ export function UnitEditPage() {
             <div className="unit-edit-tab-panel" role="tabpanel">
               <p className="unit-edit-modalities-lead">
                 Marque o que a unidade oferece de fato. Essa lista alimenta{' '}
-                <Link to="/comercial/planos">Planos</Link>,{' '}
-                <Link to="/comercial/diarias">Diárias</Link> e{' '}
-                <Link to="/comercial/agenda">Programação</Link>.
+                {IS_HEALTH_PORTAL ? (
+                  <>
+                    <Link to="/comercial/diarias">Diárias</Link> e{' '}
+                    <Link to="/comercial/agenda">Agenda</Link>.
+                  </>
+                ) : (
+                  <>
+                    <Link to="/comercial/planos">Planos</Link>,{' '}
+                    <Link to="/comercial/diarias">Diárias</Link> e{' '}
+                    <Link to="/comercial/agenda">Programação</Link>.
+                  </>
+                )}
               </p>
               <div className="establishment-modalities-actions">
                 <span className="establishment-modalities-count">
@@ -216,7 +226,9 @@ export function UnitEditPage() {
               </div>
               {unit.modalities.length === 0 && (
                 <p className="establishment-modalities-empty">
-                  Nenhuma modalidade ainda. Selecione abaixo antes de configurar planos ou diárias.
+                  {IS_HEALTH_PORTAL
+                    ? 'Nenhuma especialidade ainda. Selecione abaixo antes de configurar diárias e agenda.'
+                    : 'Nenhuma modalidade ainda. Selecione abaixo antes de configurar planos ou diárias.'}
                 </p>
               )}
               <div className="establishment-mod-chips">
@@ -267,9 +279,19 @@ export function UnitEditPage() {
       </div>
 
       <p className="toast-hint">
-        Salve após alterar cada seção. Modalidades alimentam{' '}
-        <Link to="/comercial/planos">Planos</Link>, <Link to="/comercial/diarias">Diárias</Link> e{' '}
-        <Link to="/comercial/agenda">Programação</Link>.
+        Salve após alterar cada seção.{' '}
+        {IS_HEALTH_PORTAL ? (
+          <>
+            Especialidades alimentam <Link to="/comercial/diarias">Diárias</Link> e{' '}
+            <Link to="/comercial/agenda">Agenda</Link>.
+          </>
+        ) : (
+          <>
+            Modalidades alimentam <Link to="/comercial/planos">Planos</Link>,{' '}
+            <Link to="/comercial/diarias">Diárias</Link> e{' '}
+            <Link to="/comercial/agenda">Programação</Link>.
+          </>
+        )}
       </p>
     </div>
   );

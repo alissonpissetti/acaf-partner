@@ -12,6 +12,7 @@ import { ModalityDayNavigator } from '../components/ModalityDayNavigator';
 import { ModalityReservationCalendar } from '../components/ModalityReservationCalendar';
 import { UnitScopeBanner } from '../components/UnitSwitcher';
 import { unitEditPath } from '../data/unitEditPaths';
+import { schedulePortalCopy as schedCopy } from '../data/portalCopy';
 import {
   collectInstructorNames,
   registerInstructorName,
@@ -427,11 +428,11 @@ export function ModalitySchedulePage() {
       <div className="page-stack">
         <UnitScopeBanner />
         <header>
-          <h1 className="page-title">Programação</h1>
+          <h1 className="page-title">{schedCopy.pageTitle}</h1>
           <p className="page-subtitle">
-            Cadastre modalidades em{' '}
-            <Link to={unitEditPath(unit.id, 'modalidades')}>Unidades → Modalidades</Link> antes de
-            configurar horários.
+            {schedCopy.emptySubtitleBefore}
+            <Link to={unitEditPath(unit.id, 'modalidades')}>{schedCopy.emptyLinkLabel}</Link>
+            {schedCopy.emptySubtitleAfter}
           </p>
         </header>
       </div>
@@ -442,11 +443,15 @@ export function ModalitySchedulePage() {
     <div className="page-stack modality-schedule-page">
       <UnitScopeBanner />
       <header>
-        <h1 className="page-title">Programação</h1>
-        <p className="page-subtitle">
-          Visão diária da programação, calendário mensal de reservas, grade semanal e exceções.
-        </p>
+        <h1 className="page-title">{schedCopy.pageTitle}</h1>
+        <p className="page-subtitle">{schedCopy.subtitle}</p>
       </header>
+
+      {schedCopy.appHint ? (
+        <p className="card modality-schedule-app-hint" style={{ padding: '1rem 1.25rem', marginBottom: 0 }}>
+          {schedCopy.appHint}
+        </p>
+      ) : null}
 
       {loading ? <p className="modality-schedule-loading">Carregando agenda…</p> : null}
 
@@ -454,12 +459,10 @@ export function ModalitySchedulePage() {
         <div className="modality-schedule-section-head">
           <div>
             <h2 className="section-title">
-              {scheduleViewMode === 'day' ? 'Programação do dia' : 'Calendário de reservas'}
+              {scheduleViewMode === 'day' ? schedCopy.dayViewTitle : schedCopy.monthViewTitle}
             </h2>
             <p className="modality-schedule-section-lead">
-              {scheduleViewMode === 'day'
-                ? 'Todos os horários e modalidades do dia selecionado — ideal para operação e recepção.'
-                : 'Visão mensal das reservas no app — clique no dia para ver quem vem e em quais horários.'}
+              {scheduleViewMode === 'day' ? schedCopy.dayViewLead : schedCopy.monthViewLead}
             </p>
           </div>
           <div
@@ -857,7 +860,7 @@ function DayReservasCards({ rows }: { rows: DaySlotRow[] }) {
                   {slot.instructorName ? (
                     <span>Prof. {slot.instructorName}</span>
                   ) : (
-                    <span className="modality-schedule-flow-card-muted">Sem professor</span>
+                    <span className="modality-schedule-flow-card-muted">{schedCopy.instructorEmpty}</span>
                   )}
                 </div>
               </div>
@@ -1069,7 +1072,7 @@ function TemplateForm({
         <div className="field field-span-2 modality-schedule-copy-field">
           <label>Copiar também para</label>
           <p className="modality-schedule-copy-hint">
-            Marque os dias em que a mesma faixa (horário, modalidade e vagas) deve se repetir.
+            {schedCopy.repeatHint}
           </p>
           <div className="modality-schedule-copy-days">
             {copyTargets.map((day) => (

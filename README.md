@@ -1,60 +1,43 @@
-# Movly · Portal do parceiro
+# movly.saúde — Portal do parceiro
 
-Painel web para a academia parceira gerenciar unidades, check-ins, alunos e repasses no ecossistema Movly (`../connect-app`).
+Frontend Vite/React para clínicas e consultórios da vertical **saúde** (`movlyVertical: health` na rede). Usa a mesma **acaf-api** e login de parceiro que o portal academia (`acaf-partner`), com filtro `?vertical=health` em todas as requisições autenticadas.
 
-Identidade visual: ver [BRAND.md](./BRAND.md).
-
-## Funcionalidades
-
-- **Multi-unidade** — troca entre unidades da rede parceira
-- **Check-in** — validação na recepção
-- **Comercial** — planos, diárias e alunos pelo app
-- **Dados cadastrais** — fotos, horários e descrição (Guia no app)
-- **Financeiro** — extrato e repasses
-
-Rotas antigas (`/planos`, `/repasses`, etc.) redirecionam automaticamente.
-
-- **Domínio compartilhado** — `shared/connect_domain.json` → Flutter via `npm run sync:shared`
-
-## Rodar
-
-Mapa completo dos três apps locais: [`../DEV-LOCAL.md`](../DEV-LOCAL.md).
-
-**1. API** (obrigatório):
+## Desenvolvimento
 
 ```bash
-cd ../acaf-api
+cd acaf-saude-partner
 npm install
-npm run start:dev
-```
-
-API em [http://127.0.0.1:8787](http://127.0.0.1:8787)
-
-**2. Portal** (frontend):
-
-```bash
-cd acaf-partner
-npm install
+# API local (ex.: acaf-api na porta 8787)
 npm run dev
 ```
 
-- Portal: [http://127.0.0.1:5176](http://127.0.0.1:5176)
-- Com `VITE_API_URL` **vazio**, o Vite encaminha `/api` e `/shared` para a API (`VITE_API_PROXY_TARGET`, padrão `8787`). **Não** exporte `VITE_API_URL=http://127.0.0.1:8790` salvo que a API esteja realmente nessa porta.
+- URL padrão: `http://127.0.0.1:5177`
+- Variáveis: `VITE_API_PROXY_TARGET` (proxy `/api`), `VITE_MOVLY_VERTICAL=health` (default implícito no build deste app)
 
-Dados operacionais (redes, unidades, alunos, check-ins) persistem no **MariaDB** via `connect-api`. Cadastros são feitos pelo painel administrativo (`connect-adm`) e pelo próprio portal do parceiro.
+## Operação (MVP)
 
-## Sincronizar domínio com Flutter
+1. No **acaf-adm**, crie ou edite uma rede com vertical **Saúde (movly.saúde)** e cadastre unidades (sem UI de planos de assinatura).
+2. No portal: **Agenda** (grade semanal + exceções) → **Diárias** (preço por janela/dia/especialidade) → **Atendimento** (check-in de diária, igual academia).
+3. Horários com vaga na agenda alimentam, na fase 2 do app, `GET /units/:unitId/modality-availability` e reservas.
+
+## Deploy
+
+- Subdomínio próprio (ex. `parceiro-saude…`) apontando para o build estático deste app.
+- Garantir `api-config.js` / `VITE_API_URL` para a mesma API de produção do parceiro academia.
+- Redes saúde devem ter `movlyVertical: health`; usuários só veem unidades dessa vertical.
+
+## Smoke manual
+
+| Passo | Esperado |
+|-------|----------|
+| Login com usuário de rede `health` | Bootstrap/portal só com unidades saúde |
+| Agenda: criar slot semanal + exceção | Persiste via API `modality-slots` / overrides |
+| Diárias: faixa por horário + especialidade | Salva `dailyPassPricingRules` |
+| Atendimento: validar código diária | Mesmo fluxo `check-ins/validate` da academia |
+| Rede fitness no portal academia (`vertical=fitness`) | Regressão: planos e unidades gym intactos |
+
+## Spec automatizada (API)
 
 ```bash
-npm run sync:shared
+cd ../acaf-api && npm test -- movly-vertical
 ```
-
-Copia `shared/connect_domain.json` para `../connect-app/assets/shared/connect_domain.json`.
-
-No app associado, opcional em debug:
-
-```dart
-GymPortalApi.baseUrl = 'http://127.0.0.1:8787';
-```
-
-Ao comprar diária, o app registra o código na API (`POST /api/check-ins/issue`) para a recepção validar.

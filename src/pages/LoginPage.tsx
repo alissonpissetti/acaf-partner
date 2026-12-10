@@ -271,15 +271,15 @@ export function LoginPage() {
         </video>
         <div className="login-hero-scrim" />
         <div className="login-hero-copy">
-          <p className="login-hero-tagline">A vida acontece quando você se move.</p>
+          <p className="login-hero-tagline">Cuidado com método, no ritmo do seu consultório.</p>
           <p className="login-hero-text">
-            Check-ins, planos, diárias e repasses da sua academia, no mesmo lugar.
+            Agenda, consultas avulsas, atendimento e repasses da sua clínica, no mesmo lugar.
           </p>
         </div>
         <ul className="login-hero-checks">
-          <li>Corpo</li>
-          <li>Mente</li>
-          <li>Alma</li>
+          <li>Agenda</li>
+          <li>Diárias</li>
+          <li>Recepção</li>
         </ul>
         <div className="login-hero-signature">
           <BrandLogo

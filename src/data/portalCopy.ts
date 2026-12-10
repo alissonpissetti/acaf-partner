@@ -3,8 +3,8 @@ import { IS_HEALTH_PORTAL } from '../config';
 export const schedulePortalCopy = IS_HEALTH_PORTAL
   ? {
       pageTitle: 'Agenda de atendimentos',
-      emptySubtitle:
-        'Cadastre especialidades em Unidades → Especialidades antes de configurar horários.',
+      emptySubtitleBefore: 'Cadastre especialidades em ',
+      emptySubtitleAfter: ' antes de configurar horários.',
       emptyLinkLabel: 'Unidades → Especialidades',
       subtitle:
         'Grade semanal, exceções e reservas — os horários com vaga alimentam o agendamento no app Movly.',
@@ -26,8 +26,8 @@ export const schedulePortalCopy = IS_HEALTH_PORTAL
     }
   : {
       pageTitle: 'Programação',
-      emptySubtitle:
-        'Cadastre modalidades em Unidades → Modalidades antes de configurar horários.',
+      emptySubtitleBefore: 'Cadastre modalidades em ',
+      emptySubtitleAfter: ' antes de configurar horários.',
       emptyLinkLabel: 'Unidades → Modalidades',
       subtitle:
         'Visão diária da programação, calendário mensal de reservas, grade semanal e exceções.',

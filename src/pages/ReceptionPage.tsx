@@ -107,7 +107,7 @@ export function ReceptionPage() {
     <div className="page-stack reception-page">
       <UnitScopeBanner />
       <header className="reception-hero">
-        <h1 className="page-title">Check-in em tempo real</h1>
+        <h1 className="page-title">Atendimento em tempo real</h1>
         <p className="page-subtitle">
           O app envia o pedido de entrada; confirme na recepção para liberar o aluno · {unit.unitName}
           {isAllUnits ? ' · escolha a unidade na barra lateral' : ''}
