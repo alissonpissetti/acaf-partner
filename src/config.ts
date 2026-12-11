@@ -13,8 +13,8 @@ export function readApiUrl(): string {
 
 export const API_URL = readApiUrl();
 
-/** Portal saúde: default `health` (use `VITE_MOVLY_VERTICAL=fitness` só para testes). */
+/** Academia por padrão (`VITE_MOVLY_VERTICAL=health` só para testes). */
 export const MOVLY_PORTAL_VERTICAL: 'fitness' | 'health' =
-  import.meta.env.VITE_MOVLY_VERTICAL === 'fitness' ? 'fitness' : 'health';
+  import.meta.env.VITE_MOVLY_VERTICAL === 'health' ? 'health' : 'fitness';
 
 export const IS_HEALTH_PORTAL = MOVLY_PORTAL_VERTICAL === 'health';

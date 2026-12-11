@@ -54,6 +54,8 @@
   --shadow: none;
   --shadow-lg: 0 12px 32px rgba(42, 27, 87, 0.12);
 
+  --form-control-min-height: 2.75rem;
+
   font-family: var(--font-body);
   line-height: 1.5;
   color: var(--foreground);
@@ -275,10 +277,29 @@ p {
 .field input,
 .field textarea,
 .field select {
+  width: 100%;
+  min-height: var(--form-control-min-height);
   padding: 10px 12px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--surface);
+}
+
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.25rem;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 1rem;
+  cursor: pointer;
+}
+
+.field select:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
 }
 
 .field input:focus,
@@ -482,6 +503,16 @@ table.data-table td {
   .form-grid-2 {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.form-grid.form-grid-address,
+.form-grid-address.form-grid-2 {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: start;
+}
+
+.form-grid-address .address-field-logradouro {
+  grid-column: 1 / -1;
 }
 
 .toggle {
