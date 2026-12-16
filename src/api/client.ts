@@ -143,6 +143,29 @@ export async function fetchPortal(scope: UnitScope = 'single'): Promise<PortalPa
   return apiFetch(`/api/portal?scope=${scope}`);
 }
 
+/** Saldo de saque calculado na API (vendas compensadas no Asaas − saques). */
+export async function fetchWithdrawalBalance(
+  scope: UnitScope = 'single',
+): Promise<import('../data/withdrawalBalance').WithdrawalBalance> {
+  return apiFetch(`/api/partner/withdrawals?scope=${scope}`);
+}
+
+export async function createWithdrawal(body: {
+  amount: number;
+  payoutMethodId: string;
+  payoutMethodLabel?: string;
+  note?: string;
+  scope: UnitScope;
+}): Promise<{
+  withdrawal: import('../data/withdrawalBalance').WithdrawalRecord;
+  balance: import('../data/withdrawalBalance').WithdrawalBalance;
+}> {
+  return apiFetch('/api/partner/withdrawals', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
 export async function fetchPartnerNetwork(): Promise<PartnerNetworkDetail> {
   return apiFetch('/api/partner/network');
 }

@@ -21,6 +21,7 @@ import {
   resolveDailyFeePercentForUnit,
 } from '../data/platformFeePolicy';
 import { usePortal } from '../portalContext';
+import { settlementLabel } from '../data/withdrawalBalance';
 import { connectPlanName, formatBRL } from '../types';
 import './FinancialStatementPage.css';
 
@@ -375,12 +376,13 @@ export function FinancialStatementPage() {
                 <th>Valor da diária</th>
                 <th>Taxa (por venda)</th>
                 <th>Repasse</th>
+                <th title="Saque liberado quando o gateway (Asaas) compensa o pagamento">Compensação</th>
               </tr>
             </thead>
             <tbody>
               {closing.dailySales.length === 0 && (
                 <tr>
-                  <td colSpan={5} style={{ color: 'var(--text-muted)' }}>
+                  <td colSpan={6} style={{ color: 'var(--text-muted)' }}>
                     Nenhuma diária neste mês.
                   </td>
                 </tr>
@@ -402,6 +404,16 @@ export function FinancialStatementPage() {
                       <span className="statement-row-detail"> ({pct}%)</span>
                     </td>
                     <td>{formatBRL(net)}</td>
+                    <td>
+                      {(() => {
+                        const st = settlementLabel(sale);
+                        return (
+                          <span className={`statement-settlement statement-settlement--${st.variant}`}>
+                            {st.label}
+                          </span>
+                        );
+                      })()}
+                    </td>
                   </tr>
                 );
               })}

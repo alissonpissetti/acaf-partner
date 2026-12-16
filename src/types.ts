@@ -182,6 +182,14 @@ export type DailyPassSale = {
   net: number;
   /** Preenchido na consolidação multi-unidade. */
   unitId?: string;
+  appointmentStartAt?: string;
+  appointmentEndAt?: string;
+  professionalName?: string;
+  specialty?: string;
+  /** Compensação Asaas (API): libera saque só quando `available`. */
+  settlementStatus?: 'pending_payment' | 'pending_credit' | 'available' | 'reversed' | 'unlinked';
+  estimatedCreditDate?: string;
+  availableAt?: string;
 };
 
 export type MonthlyPayoutLine = {
